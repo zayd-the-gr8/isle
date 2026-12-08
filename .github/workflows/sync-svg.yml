@@ -1,0 +1,41 @@
+name: Sync SVG to 1sle
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/demo/src/pages/isle-demo.svg"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isle repo
+        uses: actions/checkout@v4
+        with:
+          path: isle
+
+      - name: Checkout 1sle repo
+        uses: actions/checkout@v4
+        with:
+          repository: zayd-the-gr8/1sle
+          path: 1sle
+          token: ${{ secrets.ISLE_SYNC_TOKEN }}
+
+      - name: Copy SVG to 1sle
+        run: |
+          cp isle/packages/demo/src/pages/isle-demo.svg 1sle/isle-demo.svg
+
+      - name: Commit and push to 1sle
+        run: |
+          cd 1sle
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add isle-demo.svg
+          if git diff --cached --quiet; then
+            echo "No changes to SVG, skipping commit."
+          else
+            git commit -m "Sync isle-demo.svg from isle/${{ github.sha }}"
+            git push
+          fi
