@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800" style="background:#050505">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" style="background:#050505">
   <defs>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@300..900&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&amp;display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@300..900&amp;display=swap");
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body { width: 100%; height: 100%; overflow: hidden; font-family: "Bitcount Grid Single", monospace; background: #050505; color: #f5f5f5; }
       .app { width: 100%; height: 100%; display: flex; flex-direction: column; }
@@ -12,47 +12,12 @@
       .tab-button.active { background: #1c1c1c; color: #f5f5f5; border-color: #333; margin-bottom: -1px; }
       .tab-panel { flex: 1; width: 100%; min-width: 0; min-height: 0; display: none; }
       .tab-panel.active { display: flex; }
-      .settings-panel { padding: 16px; overflow: auto; background: #0f0f0f; color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-      .settings-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #222; }
-      .settings-header h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 600; }
-      .settings-header p { margin: 0; color: #a8a8a8; line-height: 1.45; font-size: 0.84rem; }
-      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; max-width: 720px; }
-      .label { font-size: 0.84rem; font-weight: 600; color: #e5e7eb; }
-      input, select { width: 100%; padding: 0.55em 0.65em; border: 1px solid #2a2a2a; border-radius: 0; background: #111; color: #e5e7eb; font: inherit; font-size: 0.88rem; outline: none; box-sizing: border-box; }
-      input:focus, select:focus { border-color: #4a4a4a; }
-      select { appearance: none; padding-right: 28px; cursor: pointer; }
-      .hint { color: #8f8f8f; font-size: 0.78rem; }
-      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-      button { border: 1px solid #2a2a2a; border-radius: 0; background: #1a1a1a; color: #e5e7eb; padding: 0.45em 0.8em; cursor: pointer; font: inherit; font-size: 0.82rem; line-height: 1.2; min-height: 28px; }
-      button:hover { background: #222; }
-      button.primary { border-color: #4a4a4a; background: #1f1f1f; }
-      button.primary:hover { background: #262626; }
-      .message { margin-top: 12px; padding: 0.65em 0.8em; border: 1px solid #2a2a2a; background: #111; font-size: 0.82rem; max-width: 720px; }
-      .message.error { border-color: #5a2a2a; color: #e7b0b0; }
-      .message.status { color: #b8c2cc; }
-      .server-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-      .server-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0.6em 0.8em; border: 1px solid #2a2a2a; background: #111; }
-      .server-row.selected { border-color: #4a4a4a; background: #1a1a1a; }
-      .server-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-      .server-label { font-size: 0.84rem; font-weight: 600; color: #e5e7eb; }
-      .server-url { font-size: 0.72rem; color: #8f8f8f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .server-status { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .badge { display: inline-flex; align-items: center; padding: 0.15em 0.5em; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-      .badge.online { border: 1px solid #2a6a2a; background: #1a331a; color: #8fdd8f; }
-      .badge.offline { border: 1px solid #5a2a2a; background: #331a1a; color: #e7b0b0; }
-      .server-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .browser-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #050505; }
+      .globe-icon { width: 48px; height: 48px; margin-bottom: 12px; filter: drop-shadow(0 0 8px #00ff88); }
+      .view-title { font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 4px; }
+      .view-subtitle { font-size: 0.75rem; color: #8f8f8f; letter-spacing: 0.04em; }
       .settings-button { position: fixed; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #111; border-radius: 999px; background: #030303; box-shadow: 0 0 18px rgb(255 255 255 / 10%); color: #f5f5f5; font: inherit; font-size: 0.8rem; text-transform: lowercase; letter-spacing: 0.04em; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, color 180ms ease; white-space: nowrap; }
       .settings-button:hover { border-color: #aaa; color: #aaa; transform: rotate(30deg); }
-      .error-panel { display: flex; width: min(420px, calc(100% - 40px)); flex-direction: column; align-items: center; gap: clamp(24px, 8vh, 48px); padding: 24px 0; }
-      .error-panel h1 { margin: 0; color: var(--text, #f5f5f5); font-size: clamp(2rem, 10vw, 3rem); font-weight: 500; letter-spacing: 0.02em; line-height: 1; text-shadow: 0 0 18px rgb(255 255 255 / 22%); }
-      .error-code { font-size: clamp(1rem, 4vw, 1.5rem); color: var(--accent, #aaa); font-weight: 600; letter-spacing: 0.04em; }
-      .error-message { color: var(--muted, #686868); font-size: clamp(0.75rem, 2vw, 0.95rem); letter-spacing: 0.04em; line-height: 1.5; text-align: center; max-width: 360px; }
-      .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--field-border, #111); border-radius: 999px; background: var(--field-bg, #030303); color: var(--text, #f5f5f5); font: inherit; font-size: 0.8rem; text-transform: lowercase; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; }
-      .back-link:hover { border-color: var(--accent, #aaa); color: var(--accent, #aaa); }
-      .dev-options { margin-top: 18px; border-top: 1px solid #2a2a2a; }
-      .dev-options summary { padding: 14px 0 4px; color: #e5e7eb; font-size: 0.88rem; cursor: pointer; }
-      .dev-actions { display: grid; gap: 8px; padding-top: 12px; }
-      .dev-actions button { width: 100%; text-align: left; }
     </style>
   </defs>
   <foreignObject x="0" y="0" width="1200" height="800">
@@ -62,133 +27,21 @@
         <div class="app">
           <div class="top-bar">
             <div class="tab-bar">
-              <button class="tab-button active" onclick="setTab('browser')">Browser</button>
-              <button class="tab-button" onclick="setTab('games')">Games</button>
-              <button class="tab-button" onclick="setTab('playground')">Playground</button>
-              <button class="tab-button" onclick="setTab('requests')">Requests</button>
-              <button class="tab-button" onclick="setTab('dev-options')">Dev options</button>
-              <button class="tab-button" onclick="setTab('settings')">Settings</button>
+              <button class="tab-button active">Browser</button>
+              <button class="tab-button">Games</button>
+              <button class="tab-button">Playground</button>
+              <button class="tab-button">Requests</button>
+              <button class="tab-button">Dev options</button>
+              <button class="tab-button">Settings</button>
             </div>
           </div>
-          <div class="tab-panel active" id="panel-browser">
-            <div style="flex:1; padding:24px; color:#8f8f8f; text-align:center;">
-              <div style="font-size:2rem; margin-bottom:8px;">🌐</div>
-              <div>Browser view</div>
-              <div style="font-size:0.8rem; margin-top:4px; color:#666;">Scramjet proxy demo</div>
-            </div>
-          </div>
-          <div class="tab-panel" id="panel-games">
-            <div style="flex:1; padding:24px; color:#8f8f8f; text-align:center;">
-              <div style="font-size:2rem; margin-bottom:8px;">🎮</div>
-              <div>Games panel</div>
-              <div style="font-size:0.8rem; margin-top:4px; color:#666;">Select Games to open Obsidian.</div>
-            </div>
-          </div>
-          <div class="tab-panel" id="panel-playground">
-            <div style="flex:1; padding:24px; color:#8f8f8f; text-align:center;">
-              <div style="font-size:2rem; margin-bottom:8px;">🛠️</div>
-              <div>Playground</div>
-            </div>
-          </div>
-          <div class="tab-panel" id="panel-requests">
-            <div style="flex:1; padding:24px; color:#8f8f8f; text-align:center;">
-              <div style="font-size:2rem; margin-bottom:8px;">📋</div>
-              <div>Live Requests</div>
-            </div>
-          </div>
-          <div class="tab-panel" id="panel-dev-options">
-            <div class="dev-options-content" style="width:min(900px,100%); margin:0 auto; padding:18px;">
-              <div class="dev-options-heading" style="display:flex; margin-bottom:16px; align-items:center; justify-content:space-between; gap:12px;">
-                <h1 style="margin:0; font-size:1.1rem;">Dev options</h1>
-                <button class="tab-button" onclick="setTab('browser')">Back to browser</button>
-              </div>
-              <details class="dev-options" style="margin-top:0;">
-                <summary>Feature Flags</summary>
-                <div class="dev-actions" style="padding-top:0;">
-                  <button>Toggle scramjet features</button>
-                </div>
-              </details>
-            </div>
-          </div>
-          <div class="tab-panel settings-panel" id="panel-settings">
-            <div class="settings-header">
-              <h2>Demo Settings</h2>
-              <p>Update runtime settings. Wisp changes apply to future requests only.</p>
-            </div>
-            <div class="field">
-              <span class="label">Default wisp servers</span>
-              <p class="hint">The demo checks each server and automatically uses the fastest one that is online.</p>
-              <div class="server-list">
-                <div class="server-row selected">
-                  <div class="server-info">
-                    <span class="server-label">UACS Network</span>
-                    <span class="server-url">wss://lms.uacsnetwork.org/api/</span>
-                  </div>
-                  <div class="server-status"><span class="badge online">online · 142 ms</span></div>
-                  <button class="button selected">Selected</button>
-                </div>
-                <div class="server-row">
-                  <div class="server-info">
-                    <span class="server-label">Zayd's WispByte</span>
-                    <span class="server-url">wss://zayds.wispbyte.app/</span>
-                  </div>
-                  <div class="server-status"><span class="badge offline">offline</span></div>
-                  <button class="button">Use</button>
-                </div>
-              </div>
-              <div class="server-actions">
-                <button type="button">Check status</button>
-                <button type="button" class="primary">Use fastest online</button>
-              </div>
-            </div>
-            <label class="field">
-              <span class="label">Wisp server (bring your own)</span>
-              <input type="text" spellcheck="false" placeholder="ws://localhost:4142/" />
-              <span class="hint">Enter a custom wisp server to override defaults.</span>
-            </label>
-            <label class="field">
-              <span class="label">Proxy backend</span>
-              <select><option value="wisp">Wisp</option><option value="ultraviolet">Ultraviolet</option></select>
-            </label>
-            <label class="field">
-              <span class="label">Ultraviolet instance</span>
-              <input type="text" spellcheck="false" placeholder="https://uv.example.com/" />
-            </label>
-            <label class="field">
-              <span class="label">Transport</span>
-              <select><option value="libcurl">Libcurl</option><option value="epoxy">Epoxy</option></select>
-            </label>
-            <label class="field">
-              <span class="label">Home page URL</span>
-              <input type="text" spellcheck="false" placeholder="https://example.com/" />
-            </label>
-            <label class="field">
-              <span class="label">Request log limit</span>
-              <input type="number" min="10" max="5000" step="10" value="200" />
-            </label>
-            <div class="setting-actions">
-              <button type="button" class="primary">Apply Settings</button>
-              <button type="button">Reset Defaults</button>
-              <button type="button">Revert Inputs</button>
-            </div>
-            <details class="dev-options">
-              <summary>Dev options</summary>
-              <div class="dev-actions"><button>Scramjet Feature Flags</button><button>Live Requests</button></div>
-            </details>
+          <div class="tab-panel browser-view active">
+            <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div class="view-title">Browser View</div>
+            <div class="view-subtitle">Scramjet proxy demo</div>
           </div>
         </div>
-        <button class="settings-button" onclick="setTab('settings')" title="Settings">settings</button>
-        <script>
-          function setTab(tab) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
-            const panel = document.getElementById('panel-' + tab);
-            const tabs = {browser:'Browser', games:'Games', playground:'Playground', requests:'Requests', 'dev-options':'Dev options', settings:'Settings'};
-            const btn = Array.from(document.querySelectorAll('.tab-button')).find(b => b.textContent === tabs[tab]);
-            if (panel) panel.classList.add('active');
-            if (btn) btn.classList.add('active');
-          }
-        </script>
+        <button class="settings-button">settings</button>
       </body>
     </html>
   </foreignObject>
