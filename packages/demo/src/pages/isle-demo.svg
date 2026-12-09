@@ -1,48 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" style="background:#050505">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
   <defs>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@300..900&amp;display=swap");
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { width: 100%; height: 100%; overflow: hidden; font-family: "Bitcount Grid Single", monospace; background: #050505; color: #f5f5f5; }
-      .app { width: 100%; height: 100%; display: flex; flex-direction: column; }
-      .top-bar { display: flex; align-items: stretch; gap: 0; border-bottom: 1px solid #333; background: #050505; }
-      .tab-bar { display: flex; flex: 1; align-items: stretch; gap: 0; }
-      .tab-button { border: 1px solid transparent; border-bottom: 0; background: transparent; color: #aaa; padding: 0.24em 0.62em; border-radius: 0; cursor: pointer; font-size: 0.84em; line-height: 1.2; min-height: 28px; margin: 0; white-space: nowrap; display: inline-flex; align-items: center; }
-      .tab-button:hover { background: #292929; color: #f5f5f5; }
-      .tab-button.active { background: #1c1c1c; color: #f5f5f5; border-color: #333; margin-bottom: -1px; }
-      .tab-panel { flex: 1; width: 100%; min-width: 0; min-height: 0; display: none; }
-      .tab-panel.active { display: flex; }
-      .browser-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #050505; }
-      .globe-icon { width: 48px; height: 48px; margin-bottom: 12px; filter: drop-shadow(0 0 8px #00ff88); }
-      .view-title { font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 4px; }
-      .view-subtitle { font-size: 0.75rem; color: #8f8f8f; letter-spacing: 0.04em; }
-      .settings-button { position: fixed; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #111; border-radius: 999px; background: #030303; box-shadow: 0 0 18px rgb(255 255 255 / 10%); color: #f5f5f5; font: inherit; font-size: 0.8rem; text-transform: lowercase; letter-spacing: 0.04em; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, color 180ms ease; white-space: nowrap; }
-      .settings-button:hover { border-color: #aaa; color: #aaa; transform: rotate(30deg); }
+      .tab-bar { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; font-size: 14px; }
+      .tab-btn { cursor: pointer; }
+      .tab-btn.active { fill: #f5f5f5; font-weight: 600; }
+      .tab-btn:inactive { fill: #aaa; }
+      .title { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; font-size: 20px; font-weight: 500; fill: #f5f5f5; letter-spacing: 0.02em; }
+      .subtitle { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; font-size: 14px; fill: #8f8f8f; letter-spacing: 0.04em; }
+      .settings-btn { cursor: pointer; }
+      .settings-btn:hover { fill: #aaa; }
+      .globe { filter: drop-shadow(0 0 8px #00ff88); }
     </style>
   </defs>
-  <foreignObject x="0" y="0" width="1200" height="800">
-    <html xmlns="http://www.w3.org/1999/xhtml">
-      <head><meta charset="utf-8"/></head>
-      <body>
-        <div class="app">
-          <div class="top-bar">
-            <div class="tab-bar">
-              <button class="tab-button active">Browser</button>
-              <button class="tab-button">Games</button>
-              <button class="tab-button">Playground</button>
-              <button class="tab-button">Requests</button>
-              <button class="tab-button">Dev options</button>
-              <button class="tab-button">Settings</button>
-            </div>
-          </div>
-          <div class="tab-panel browser-view active">
-            <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <div class="view-title">Browser View</div>
-            <div class="view-subtitle">Scramjet proxy demo</div>
-          </div>
-        </div>
-        <button class="settings-button">settings</button>
-      </body>
-    </html>
-  </foreignObject>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#050505"/>
+
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1200" height="36" fill="#050505"/>
+  <line x1="0" y1="36" x2="1200" y2="36" stroke="#333" stroke-width="1"/>
+
+  <!-- Tab Bar Buttons -->
+  <g transform="translate(8, 10)">
+    <rect x="0" y="0" width="72" height="20" fill="transparent"/>
+    <text x="4" y="14" class="tab-btn active">Browser</text>
+    <rect x="82" y="0" width="56" height="20" fill="transparent"/>
+    <text x="86" y="14" class="tab-btn">Games</text>
+    <rect x="148" y="0" width="76" height="20" fill="transparent"/>
+    <text x="152" y="14" class="tab-btn">Playground</text>
+    <rect x="234" y="0" width="68" height="20" fill="transparent"/>
+    <text x="238" y="14" class="tab-btn">Requests</text>
+    <rect x="312" y="0" width="78" height="20" fill="transparent"/>
+    <text x="316" y="14" class="tab-btn">Dev options</text>
+    <rect x="400" y="0" width="68" height="20" fill="transparent"/>
+    <text x="404" y="14" class="tab-btn">Settings</text>
+  </g>
+
+  <!-- Browser View Content -->
+  <g transform="translate(0, 60)">
+    <!-- Globe Icon -->
+    <g class="globe" transform="translate(576, 80)">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#00ff88" stroke-width="2"/>
+      <line x1="2" y1="12" x2="22" y2="12" stroke="#00ff88" stroke-width="2"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="#00ff88" stroke-width="2"/>
+    </g>
+    <text x="576" y="132" class="title" text-anchor="middle">Browser View</text>
+    <text x="576" y="154" class="subtitle" text-anchor="middle">Scramjet proxy demo</text>
+  </g>
+
+  <!-- Settings Button (bottom right) -->
+  <g class="settings-btn" transform="translate(1094, 734)">
+    <rect x="0" y="0" width="98" height="28" rx="14" fill="#030303" stroke="#111" stroke-width="1"/>
+    <text x="49" y="19" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="11px" fill="#f5f5f5" text-anchor="middle" letter-spacing="0.04em">settings</text>
+  </g>
 </svg>
